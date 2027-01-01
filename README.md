@@ -39,6 +39,14 @@ The project demonstrates REST API development, database integration, frontend-ba
 | Automated Testing | pytest, HTTPX |
 | Version Control | Git, GitHub |
 
+## System Architecture Overview
+
+The following illustration provides a high-level view of Mini's architecture and data flow.
+
+![Mini URL Shortener - System Architecture](docs/images/system-architecture.webp)
+
+> Note: The illustration also shows possible future features such as custom aliases, authentication, and analytics. These are not part of the current implementation.
+
 ## System Architecture
 
 Mini follows a modular monolithic architecture. The frontend communicates with the FastAPI backend through REST APIs, while the backend handles business logic and database operations.
@@ -98,7 +106,6 @@ erDiagram
         TIMESTAMPTZ expires_at
         BIGINT click_count
     }
-```
 
 **Database constraints:**
 - `id` is the primary key.
@@ -110,6 +117,10 @@ erDiagram
 
 ## Application Workflow
 
+
+For the URL-shortening workflow:
+
+```markdown
 ### 1. URL Shortening
 
 ```mermaid
@@ -122,8 +133,11 @@ flowchart TD
     F --> G["Return shortened URL"]
     G --> H["Display result in React"]
     H --> I["User copies short URL"]
-```
 
+
+For URL redirection:
+
+```markdown
 ### 2. URL Redirection
 
 ```mermaid
@@ -137,8 +151,6 @@ flowchart TD
     F -->|No| H["Increment click count"]
     H --> I["Return HTTP 307 Redirect"]
     I --> J["Open original destination"]
-```
-
 ## API Documentation
 
 The backend exposes the following REST API endpoints.
