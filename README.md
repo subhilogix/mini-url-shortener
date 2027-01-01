@@ -43,7 +43,7 @@ The project demonstrates REST API development, database integration, frontend-ba
 
 The following illustration provides a high-level view of Mini's architecture and data flow.
 
-![Mini URL Shortener - System Architecture](docs/images/system-architecture.webp)
+![Mini URL Shortener - System Architecture](docs/images/system_url.png)
 
 > Note: The illustration also shows possible future features such as custom aliases, authentication, and analytics. These are not part of the current implementation.
 
